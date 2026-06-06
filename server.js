@@ -1,5 +1,5 @@
 /*
-This script is intended to handle the server and routing for the application
+This script is intended to handle the server and routing for the application1
 */
 
 // Node imports
