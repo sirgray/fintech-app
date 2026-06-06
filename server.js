@@ -119,19 +119,33 @@ app.get('/dashboard', authenticateToken, async (req, res) => {
     }
 });
 
-// 4. Then the main router
+// 4. Contact Us routes
+app.get('/contact', authenticateToken, (req, res) => {
+    res.render('pages/contact-us', {
+        user: req.user,
+        success: req.flash('success'),
+        error: req.flash('error')
+    });
+});
+
+app.post('/contact', authenticateToken, (req, res) => {
+    req.flash('success', 'Your message has been sent. We\'ll be in touch soon!');
+    res.redirect('/contact');
+});
+
+// 5. Then the main router
 app.use('/', mainRouter);
 
-// 5. Transaction routes
+// 6. Transaction routes
 app.use('/transactions', authenticateToken, transactionLimiter, transactionRoutes);
 
-// 6. Error handling
+// 7. Error handling
 app.use((err, req, res, next) => { 
     console.error(err.stack);
     res.status(500).json({ message: 'Internal Server Error' });
 });
 
-// 7. Catch-all route last
+// 8. Catch-all route last
 app.get('*', (req, res) => {
     res.redirect('/');
 });
